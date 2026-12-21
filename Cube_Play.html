@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.01초와 7.34초 · 선택이 바뀌는 순간</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;color:#212743;background:#f7f6f1;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:870px;margin:auto;padding:24px 5% 42px;padding-inline:min(5vw,36px)}header,section,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font:bold 12px monospace;letter-spacing:1px;color:#414a70;border-bottom:1px solid #c8cbd6;padding-bottom:14px}header span{display:flex;align-items:center;gap:10px}i{width:24px;height:24px;background:conic-gradient(#3854cd 25%,#fbad42 0 50%,#bb492c 0 75%,#202947 0)}
+h1{letter-spacing:-.055em;font-size:clamp(27px,4.5vw,40px);line-height:1.32;margin:28px 0 8px}p{margin:0 0 14px}button{color:#23356e;border:1px solid #c2c9e1;border-radius:9px;padding:10px 13px;font:600 15px/1.4 system-ui,sans-serif;background:white;cursor:pointer}
+button:hover{box-shadow:0 1px 5px #7486cc66}button:focus-visible{outline:3px solid #2b62bf;outline-offset:2px}
+.board{background:white;border:1px solid #d9dce5;border-radius:16px;padding:clamp(16px,4vw,30px);margin:20px 0}.choice{background:#eaf0ff;color:#253a86;border-color:#d8e3ff;flex:1;padding:14px 7px}.choice b{display:block;font-size:clamp(24px,4vw,34px);font-variant-numeric:tabular-nums}.choice.picked,[aria-pressed=true]{color:white;background:#304fba;border-color:#304fba}
+h2{margin:0 0 10px;font-size:19px;letter-spacing:-.04em}.sm{color:#565c72;font-size:14px}.bar{margin-bottom:22px;flex-wrap:wrap}#attempts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 20px}#attempts span{flex:1;text-align:center;padding:7px 2px;background:#f2f3f7;border-radius:5px;font-weight:600;font-variant-numeric:tabular-nums}.answer{background:#f7f6f1;margin-top:17px;padding:14px 17px;border-radius:8px}.answer b{color:#ad4021}.answer p:last-child{margin:0}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}#grid button{padding:9px 0;font-size:14px;font-variant-numeric:tabular-nums}#grid button[aria-current=true]{box-shadow:0 0 0 2px #243667 inset}button.flipped{color:#922f16;background:#ffe6cf;border-color:#ffd4b4}button.same{color:#1d3e93;background:#e4edff}summary{cursor:pointer;font-weight:bold}details{padding:12px 0}details p{margin:10px 0}
+footer{margin-top:14px;border-top:1px solid #d3d5dc;padding-top:15px;display:block;font-size:13px;color:#565c72}a{color:#274baf}code{font-size:15px}
+@media(max-width:560px){.row{gap:6px}#grid{grid-template-columns:repeat(8,1fr);gap:4px}header{font-size:10px}.sm{font-size:13px}button{font-size:13px;padding:9px}.bar{gap:8px}#attempts{font-size:13px;gap:3px}}
+</style>
+<main><header><span><i></i>KOREAN CHAMPIONSHIP　/　2025</span>기록 실험실</header>
+<h1>다음 라운드에 어느 기록을 믿을까?</h1>
+<p>같은 선수의 1라운드 기록 두 개 중 2라운드 결과에 더 가까울 숫자를 골라 보자. 목표를 바꾸면 답도 달라질까?</p>
+<div class="board">
+<div class="row bar"><div class="row"><button id="prev" aria-label="이전 사례">←</button><strong id="num"></strong><button id="next" aria-label="다음 사례">→</button></div>
+<div class="row"><button id="mean" aria-pressed="true">평균 맞히기</button><button id="single" aria-pressed="false">최고 맞히기</button></div></div>
+<div class="sm">1라운드 다섯 번의 기록 · 초</div><div id="attempts"></div>
+<h2 id="ask"></h2>
+<section><button class="choice" id="best">1라운드 최고<b></b></button><button class="choice" id="avg">1라운드 공식 평균<b></b></button></section>
+<div class="answer" aria-live="polite" id="answer"></div></div>
+<div class="row"><h2 style="margin:0">40명 직접 살펴보기</h2><button id="show">결과 한눈에 보기</button></div>
+<div id="grid"></div><div id="legend" class="sm">첫 사례 뒤로는 1라운드 평균이 짧은 순서다. 번호는 대회 순위와 무관하다.</div>
+<details><summary>왜 다섯 개를 다 더하지 않을까?</summary><p>시간이 짧을수록 더 좋은 기록이다. 공식 평균은 가장 좋고 나쁜 시도를 하나씩 제외하고 가운데 세 기록으로 계산한다. 한 번 실패하면 그 실패를 최악으로 뺀다. 첫 사례는 7.18, 7.32, 7.52초의 평균이 7.34초다.</p></details>
+<details><summary>내 선택이 달라지는 경계는 어디일까?</summary><p>두 후보의 정확히 중간에서 두 오차가 같다. 첫 사례에서는 (6.01 + 7.34) ÷ 2 = 6.675초다. 2라운드 최고가 경계보다 짧고 공식 평균이 경계보다 길면 두 질문의 정답이 달라진다. 2라운드 최고가 공식 평균보다 길 수 없어서 그 반대는 일어나지 않는다.</p></details>
+<footer>개인 실습 자료 · 3×3×3 두 라운드의 공식 평균이 모두 유효한 선수만 포함했다. ‘최고’는 한 라운드의 최단 시간을 말한다.<br>
+<a href="https://www.worldcubeassociation.org/competitions/KoreanChampionship2025/results/all?event=333">대회 원문</a> · <a href="https://www.worldcubeassociation.org/regulations/#9f8">규정 9f8–9f9</a><br>This information is based on competition results owned and maintained by the <a href="https://worldcubeassociation.org/results">World Cube Association</a>, published as of December 21, 2026.</footer></main>
+<script>
+const cases=[[601, 734, 655, 726, [1282, 732, 752, 601, 718]], [541, 638, 524, 720, [670, 793, 654, 591, 541]], [509, 660, 598, 653, [664, 739, 509, 648, 669]], [544, 687, 649, 713, [802, 693, 715, 544, 653]], [615, 709, 568, 793, [615, 676, 756, 694, 823]], [685, 742, 572, 777, [711, 811, 883, 685, 704]], [630, 744, 588, 739, [630, 752, 903, 731, 750]], [678, 746, 624, 659, [888, 771, 769, 699, 678]], [732, 790, 642, 1007, [834, 779, 892, 732, 756]], [644, 804, 759, 798, [930, 790, 644, 931, 692]], [690, 820, 740, 853, [1172, 788, 768, 904, 690]], [670, 827, 702, 798, [875, 670, 788, 819, 873]], [756, 833, 701, 838, [784, 881, 756, 834, 906]], [775, 838, 757, 821, [813, 775, 925, 1016, 777]], [712, 838, 708, 912, [712, 910, 851, 814, 850]], [722, 842, 759, 837, [874, 859, 805, 861, 722]], [713, 852, 593, 805, [943, 787, 950, 713, 825]], [803, 869, 858, 913, [830, 907, 961, 803, 869]], [646, 871, 806, 940, [821, 1005, 874, 646, 917]], [788, 872, 672, 845, [858, 788, 921, 838, 928]], [817, 876, 731, 970, [1141, 941, 817, 852, 834]], [789, 891, 774, 968, [940, 986, 834, 789, 898]], [868, 897, 857, 928, [885, 903, 904, -1, 868]], [860, 900, 768, 793, [943, 876, 922, 902, 860]], [794, 902, 748, 811, [1137, 829, 794, 886, 991]], [803, 903, 873, 935, [852, 803, 949, 920, 937]], [761, 904, 714, 886, [797, 973, 761, 1106, 941]], [779, 910, 733, 856, [1046, 827, 779, 856, -1]], [851, 913, 904, 981, [931, 1069, 909, 851, 899]], [787, 914, 842, 1011, [862, 787, 845, 1060, 1034]], [804, 914, 817, 926, [911, 963, 804, -1, 867]], [674, 925, 665, 851, [792, 674, 989, 1128, 993]], [750, 925, 618, 759, [750, 804, 1317, 967, 1004]], [774, 926, 864, 966, [774, 1382, 1002, 795, 982]], [844, 933, 586, 886, [844, 896, 1024, 1031, 879]], [809, 936, 848, 1052, [1009, 1045, 828, 809, 970]], [719, 943, 713, 926, [1098, 943, 1001, 885, 719]], [795, 945, 793, 979, [805, 1041, 1026, 795, 1005]], [860, 946, 835, 1037, [940, 983, 915, -1, 860]], [879, 957, 699, 930, [1116, 1096, 879, 884, 891]]];
+const by=id=>document.getElementById(id),sec=t=>(t/100).toFixed(2)+'초';
+let i=0,target=3,show=false;
+function closer(c,t){return Math.abs(c[0]-c[t])<Math.abs(c[1]-c[t])?0:1}
+function draw(){
+ let c=cases[i];
+ by("num").textContent="사례 "+(i+1)+" / 40";
+ by("mean").setAttribute("aria-pressed",target===3);by("single").setAttribute("aria-pressed",target===2);
+ by("attempts").innerHTML=c[4].map(t=>'<span>'+(t===-1?'DNF':t===-2?'DNS':sec(t).slice(0,-1))+'</span>').join('');
+ by("ask").textContent="2라운드 "+(target===3?"공식 평균":"최고 기록")+"에 더 가까운 쪽은?";
+ ['best','avg'].forEach((id,n)=>{by(id).classList.remove('picked');by(id).querySelector('b').textContent=sec(c[n])});
+ by("answer").textContent="위 숫자 하나를 누르면 실제 기록과 두 오차가 나타난다.";
+ by("grid").innerHTML="";
+ cases.forEach((x,j)=>{const b=document.createElement('button');b.textContent=j+1;b.setAttribute("aria-current",j===i);
+ if(show)b.className=closer(x,2)!==closer(x,3)?'flipped':'same';
+ b.onclick=()=>{i=j;draw()};by("grid").appendChild(b)});
+ by('show').textContent=show?'결과 가리기':'결과 한눈에 보기';
+ by('legend').textContent=show?"주황색 27명은 목표를 바꾸자 더 가까운 기록도 바뀌었다. 파란색 13명은 두 목표에서 모두 최고가 가까웠던 5명과 모두 평균이 가까웠던 8명이다.":"첫 사례 뒤로는 1라운드 평균이 짧은 순서다. 번호는 대회 순위와 무관하다.";
+}
+function answer(n){
+ const c=cases[i],t=c[target],win=closer(c,target);
+ ['best','avg'].forEach((id,k)=>by(id).classList.toggle("picked",k===n));
+ by("answer").innerHTML='<p><b>'+(win===n?'맞혔다.':'다른 기록이 더 가까웠다.')+'</b> 실제 2라운드 '+(target===3?'평균':'최고')+'는 <strong>'+sec(t)+'</strong>다.</p><p>최고로 예상한 오차 '+sec(Math.abs(t-c[0]))+'　/　평균으로 예상한 오차 '+sec(Math.abs(t-c[1]))+'</p><p class="sm">두 후보의 중간은 '+((c[0]+c[1])/200).toFixed(3)+'초다. 목표 전환 버튼을 눌러 같은 선수로 다시 해 보자.</p>';
+}
+by("best").onclick=()=>answer(0);by("avg").onclick=()=>answer(1);by("prev").onclick=()=>{i=(i+39)%40;draw()};by("next").onclick=()=>{i=(i+1)%40;draw()};by("mean").onclick=()=>{target=3;draw()};by("single").onclick=()=>{target=2;draw()};by('show').onclick=()=>{const chosen=document.querySelector(".picked");show=!show;draw();if(chosen)answer(chosen.id==="avg"?1:0)};draw();
+</script></html>
